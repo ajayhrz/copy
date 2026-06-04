@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeGhost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container" id="app">
+    <!-- ─── Drag Handle / Header ─── -->
+    <header class="app-header" id="header">
+      <div class="drag-handle" id="drag-handle">
+        <div class="drag-dots">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="header-content">
+        <div class="app-brand">
+          <span class="ghost-icon">👻</span>
+          <span class="app-title">CodeGhost</span>
+          <span class="stealth-badge" id="stealth-badge">STEALTH</span>
+        </div>
+        <div class="header-controls">
+          <div class="mode-switcher" id="mode-switcher">
+            <button class="mode-btn active" data-mode="coding" id="btn-coding" title="Coding Mode (⌘⇧1)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              Code
+            </button>
+            <button class="mode-btn" data-mode="behavioral" id="btn-behavioral" title="Behavioral Mode (⌘⇧2)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Talk
+            </button>
+          </div>
+          <button class="icon-btn" id="btn-clear" title="Clear conversation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+          <div class="window-controls">
+            <button class="icon-btn" id="btn-minimize" title="Minimize">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <button class="icon-btn" id="btn-maximize" title="Toggle Fullscreen">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── Model Selector Bar ─── -->
+    <div class="model-bar" id="model-bar">
+      <div class="connection-indicator" id="connection-indicator">
+        <span class="status-dot disconnected" id="status-dot"></span>
+        <span class="status-text" id="status-text">Connecting...</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <input type="password" id="api-key-input" class="api-key-input hidden" placeholder="Gemini API Key" spellcheck="false" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 2px 6px; font-size: 12px; width: 150px;">
+        <input type="password" id="groq-api-key-input" class="api-key-input hidden" placeholder="Groq API Key" spellcheck="false" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 2px 6px; font-size: 12px; width: 150px;">
+        <input type="password" id="nvidia-api-key-input" class="api-key-input hidden" placeholder="NVIDIA API Key" spellcheck="false" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 2px 6px; font-size: 12px; width: 150px;">
+        <select class="model-select" id="model-select" title="Select AI model">
+          <option value="">Loading models...</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ─── Chat Area ─── -->
+    <main class="chat-area" id="chat-area">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome message -->
+        <div class="welcome-message" id="welcome-msg">
+          <div class="welcome-ghost">👻</div>
+          <h2>Ready to ace your interview</h2>
+          <p>Ask me anything — coding problems, behavioral questions, system design...</p>
+          <div class="shortcut-hints">
+            <div class="hint"><kbd>⌘⇧H</kbd> Hide/Show</div>
+            <div class="hint"><kbd>⌘⇧↑↓</kbd> Opacity</div>
+            <div class="hint"><kbd>⌘⇧M</kbd> Click-through</div>
+            <div class="hint"><kbd>⌘⇧D</kbd> Reposition</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ─── Input Area ─── -->
+    <footer class="input-area" id="input-area">
+      <div class="input-wrapper">
+        <textarea 
+          id="question-input" 
+          class="question-input" 
+          placeholder="Ask your question... (Enter to send, Shift+Enter for newline)"
+          rows="2"
+          spellcheck="false"
+        ></textarea>
+        <div class="input-actions">
+          <button class="camera-btn" id="btn-camera" title="Screenshot Question">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </button>
+
+          <button class="mic-btn" id="btn-mic" title="Listen (NVIDIA Parakeet)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+          </button>
+          <button class="send-btn" id="btn-send" title="Send (Enter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+          <button class="stop-btn hidden" id="btn-stop" title="Stop generating">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="stealth-cursor"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

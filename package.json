@@ -1,0 +1,73 @@
+{
+  "name": "codeghost",
+  "version": "1.0.0",
+  "description": "Stealth interview assistant — invisible to screen sharing, powered by local AI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "jest --config jest.config.js && npx playwright test",
+    "test:unit": "jest --config jest.config.js",
+    "test:e2e": "npx playwright test",
+    "test:unit:watch": "jest --config jest.config.js --watch",
+    "test:coverage": "jest --config jest.config.js --coverage",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.codeghost.app",
+    "productName": "CodeGhost",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "**/*",
+      "!node_modules/playwright",
+      "!node_modules/@playwright",
+      "!tests",
+      "!jest.config.js",
+      "!playwright.config.js"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*",
+      "python-clients/**/*"
+    ]
+  },
+  "keywords": [
+    "interview",
+    "assistant",
+    "stealth",
+    "electron",
+    "ollama"
+  ],
+  "author": "CodeGhost",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.8.1",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "highlight.js": "^11.11.0",
+    "marked": "^15.0.0",
+    "pdf-parse": "^1.1.1"
+  }
+}
